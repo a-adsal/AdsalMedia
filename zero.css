@@ -1,0 +1,189 @@
+/* full zero css */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    sans-serif;
+  font-size: 100%;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  text-rendering: optimizeSpeed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  text-wrap: pretty;
+}
+input,
+button,
+textarea,
+select,p,a,li {
+  text-wrap: pretty;
+}
+h1,h2,h3,h4,h5,h6 {
+  text-wrap: balance;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px dotted currentColor;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+[popover] {
+  position: fixed;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: none;
+  max-block-size: none;
+}
+
+[popover]::backdrop {
+  background: transparent;
+}
+/* font import */
+
+/* Zain ExtraLight */
+@font-face {
+  font-family: "Zain";
+  src: url("assets/fonts/woff2/Zain-ExtraLight.woff2") format("woff2");
+  src: url("assets/fonts/woff/Zain-ExtraLight.woff") format("woff");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Zain Light */
+@font-face {
+  font-family: "Zain";
+  src: url("assets/fonts/woff2/Zain-Light.woff2") format("woff2");
+  src: url("assets/fonts/woff/Zain-Light.woff") format("woff");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Zain Light Italic */
+@font-face {
+  font-family: "Zain";
+  src: url("assets/fonts/woff2/Zain-LightItalic.woff2") format("woff2");
+  src: url("assets/fonts/woff/Zain-LightItalic.woff") format("woff");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Zain Regular */
+@font-face {
+  font-family: "Zain";
+  src: url("assets/fonts/woff2/Zain-Regular.woff2") format("woff2");
+  src: url("assets/fonts/woff/Zain-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Zain Italic */
+@font-face {
+  font-family: "Zain";
+  src: url("assets/fonts/woff2/Zain-Italic.woff2") format("woff2");
+  src: url("assets/fonts/woff/Zain-Italic.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Zain Bold */
+@font-face {
+  font-family: "Zain";
+  src: url("assets/fonts/woff2/Zain-Bold.woff2") format("woff");
+  src: url("assets/fonts/woff/Zain-Bold.woff2") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Zain ExtraBold */
+@font-face {
+  font-family: "Zain";
+  src: url("assets/fonts/woff2/Zain-ExtraBold.woff2") format("woff2");
+  src: url("assets/fonts/woff/Zain-ExtraBold.woff") format("woff");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Zain Black */
+@font-face {
+  font-family: "Zain";
+  src: url("assets/fonts/woff2/Zain-Black.woff2") format("woff2");
+  src: url("assets/fonts/woff/Zain-Black.woff") format("woff");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
