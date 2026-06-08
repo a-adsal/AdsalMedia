@@ -1,7 +1,14 @@
+/* ==========================================================================
+   Responsive Glassmorphism Timeline (100% Fixed & Premium Edge Fade)
+   ========================================================================== */
+
 :root {
+  /* تأثيرات التوقيت والانتقال الخاصة بك */
   --ee: cubic-bezier(0.19, 1, 0.22, 1);
   --eq: cubic-bezier(0.77, 0, 0.175, 1);
   --es: cubic-bezier(0.34, 1.56, 0.64, 1);
+  
+  /* لوحة الألوان الأساسية للموقع */
   --bg: #0a0e1a;
   --bg-2: #0d1220;
   --ink: #ffffff;
@@ -10,174 +17,273 @@
   --ink-4: rgba(255, 255, 255, 0.3);
   --line: rgba(255, 255, 255, 0.1);
   --line-2: rgba(255, 255, 255, 0.06);
-  --glass-bg: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.06),
-    rgba(255, 255, 255, 0.02)
-  );
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
   --glass-border: rgba(255, 255, 255, 0.1);
   --glass-blur: blur(40px);
+  
+  /* ألوان المراحل */
   --indigo: #6366f1;
   --indigo-soft: #a5b4fc;
   --pink: #ec4899;
   --pink-soft: #f9a8d4;
   --cyan: #22d3ee;
   --green: #4ade80;
-  --amber: #fbbf24;
-  --grad-a: linear-gradient(135deg, #fff 0%, #a5b4fc 50%, #ec4899 100%);
-  --grad-b: linear-gradient(135deg, #6366f1, #ec4899);
-  --grad-c: linear-gradient(90deg, #6366f1, #a5b4fc);
-  --font-sans: "Space Grotesk", sans-serif;
-  --font-body: "DM Sans", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
-  --r-sm: 10px;
-  --r-md: 16px;
-  --r-lg: 22px;
-  --r-xl: 28px;
+  
+  /* المتغيرات العامة للمسافات */
+
 }
-body {
-  background-color: var(--clr-bg);
+
+/* ربط ألوان المراحل تلقائياً */
+.tl-item:nth-child(1) { --step-color: var(--indigo); }
+.tl-item:nth-child(2) { --step-color: var(--pink); }
+.tl-item:nth-child(3) { --step-color: var(--cyan); }
+.tl-item:nth-child(4) { --step-color: var(--green); }
+
+/* تطبيق نظام الحجم المنطقي الشامل لمنع أي تضخم خارج الـ Section Padding */
+.process__container,
+.timeline,
+.tl-item,
+.tl-card {
+  box-sizing: border-box;
 }
-.timeline {
-  position: relative;
+
+.process__container {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: var(--gap-xs);
+  margin-inline: auto;
+  /* max-inline-size: 100%; */
 }
-.timeline::before {
-  content: "";
-  position: absolute;
-  inset-block-start: 2rem;
-  inset-inline-start: 0;
-  inset-inline-end: 0;
-  block-size: 0.1em;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--indigo) 15%,
-    var(--pink) 50%,
-    var(--cyan) 85%,
-    transparent
-  );
-  opacity: 0.5;
-}
-.tl-item {
-  position: relative;
-  padding: 60px 18px 20px;
-  outline: 2px solid red;
+
+/* ==========================================================================
+   [1] الوضع الأفقي الافتراضي (الشاشات الكبيرة والحواسب)
+   ========================================================================== */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding-block-start: 2rem;
+  padding-block-end: 3.5rem;
+  /* تصفير الـ padding الأفقي الداخلي ليتلاحم تماماً ويحترم الـ Section Padding الخاص بموقعك */
+  padding-inline: 0; 
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  flex-direction: row;
+  gap: var(--gap-xl);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+
+  /* التأثير الجمالي الفاخر مع تمديد قناع التلاشي ليتوافق مع الحواف المنطقية للـ Section */
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(to left, transparent, #000 4%, #000 96%, transparent);
+  
+  scrollbar-width: thin;
+  scrollbar-color: var(--pink) color-mix(in srgb, var(--indigo) 10%, transparent);
 }
+
+/* تخصيص شريط التمرير الأنيق (Chrome, Safari, Edge) */
+.timeline::-webkit-scrollbar {
+  block-size: 0.5rem; /* تحويل منطقي */
+}
+.timeline::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--line) 40%, transparent);
+  border-radius: 999px;
+}
+.timeline::-webkit-scrollbar-thumb {
+  background: linear-gradient(to left, var(--indigo), var(--pink));
+  border-radius: 999px;
+  cursor: grab;
+  border: 1px solid var(--bg);
+}
+.timeline::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to left, var(--pink), var(--cyan));
+}
+
+/* هندسة المرحلة أفقياً بالـ Grid */
+.tl-item {
+  flex: 0 0 clamp(18rem, 70vw, 22rem);
+  display: grid;
+  grid-template-rows: 2rem 2rem 1fr;
+  gap: var(--gap-s);
+  position: relative;
+  scroll-snap-align: center;
+}
+
+/* العنوان الإنجليزي العلوي */
+.tl-quarter {
+  grid-row: 1;
+  grid-column: 1;
+  justify-self: center;
+  align-self: center;
+  font-family: var(--font-sans, sans-serif);
+  font-size: var(--txt-s);
+  letter-spacing: 0.3ch;
+  color: var(--step-color);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* إصلاح الخط الأفقي: يمتد بكامل الحجم المنطقي المشبع بالألوان ليتصل بالبطاقة التالية بدون بكسل ناقص */
 .tl-item::before {
   content: "";
-  position: absolute;
-  inset-block-start: 1.5rem;
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
+  grid-row: 2;
+  grid-column: 1;
+  align-self: center;
+  inline-size: calc(100% + var(--gap-xl)); 
+  margin-inline-start: 50%; 
+  block-size: 2px; /* السُمك */
+  background: linear-gradient(to left, var(--step-color) 0%, var(--step-color) 80%, color-mix(in srgb, var(--step-color) 30%, transparent) 100%);
+  z-index: 1;
+}
+
+.tl-item:last-child::before {
+  display: none !important;
+}
+
+/* النقطة الدلالية المركزية المضيئة */
+.tl-item::after {
+  content: "";
+  grid-row: 2;
+  grid-column: 1;
+  justify-self: center;
+  align-self: center;
   inline-size: 1.125rem;
   block-size: 1.125rem;
   border-radius: 50%;
-  background: var(--clr-bg);
-  border: 2px solid var(--clr-primary);
+  background: var(--bg);
+  border: 2px solid var(--step-color);
   z-index: 2;
+  box-shadow: 
+    0 0 0 5px color-mix(in srgb, var(--step-color) 20%, transparent),
+    0 0 15px var(--step-color);
+  transition: transform 0.35s var(--ee), background-color 0.35s ease;
 }
-.tl-item:nth-child(2)::before {
-  border-color: var(--pink);
-}
-.tl-item:nth-child(3)::before {
-  border-color: var(--cyan);
-}
-.tl-item:nth-child(4)::before {
-  border-color: var(--green);
-}
-.tl-item.now::before {
-  background: var(--clr-primary);
-  box-shadow:
-    0 0 0 6px rgba(99, 102, 241, 0.2),
-    0 0 20px var(--clr-primary);
-  animation: pip 2s infinite;
-}
-.tl-quarter {
-  font-family: var(--font-family);
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  color: var(--clr-primary);
-  text-align: center;
-}
-.tl-item:nth-child(2) .tl-quarter {
-  color: var(--pink-soft);
-}
-.tl-item:nth-child(3) .tl-quarter {
-  color: var(--cyan);
-}
-.tl-item:nth-child(4) .tl-quarter {
-  color: var(--green);
-}
-.tl-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-family);
-  font-size: 10px;
-  color: var(--ink-3);
-  justify-content: center;
-  margin-top: -4px;
-}
-.tl-status .s-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--green);
-}
-.tl-item:nth-child(2) .tl-status .s-dot {
-  background: var(--amber);
-}
-.tl-item:nth-child(3) .tl-status .s-dot,
-.tl-item:nth-child(4) .tl-status .s-dot {
-  background: var(--ink-4);
-}
+
+/* البطاقة الزجاجية الفاخرة */
 .tl-card {
-  padding: 18px 20px;
+  grid-row: 3;
+  grid-column: 1;
+  align-self: start;
+  padding-block: var(--gap-s);
+  padding-inline: var(--gap-s);
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);
-  border-radius: 14px;
-  flex: 1;
+  border-radius: var(--radius-m);
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  transition: all 0.35s var(--ee);
+  gap: var(--gap-s);
+  transition: border-color 0.35s var(--ee), transform 0.35s var(--ee), box-shadow 0.35s var(--ee);
 }
-.tl-card:hover {
+
+/* ==========================================================================
+   [2] الوضع العمودي المتجاوب (الأجهزة اللوحية والهواتف الذكية)
+   ========================================================================== */
+@media (width <= 62rem) {
+  .timeline {
+    flex-direction: column;
+    overflow-x: visible;
+    padding-inline: 0; /* تصفير حاد لضمان التلاحم التام مع الـ Section Padding الخارجي للموقع */
+    padding-block-end: 2rem;
+    gap: var(--gap-xl);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .tl-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: none;
+    inline-size: 100%; /* تحويل لمنفذ منطقي */
+    padding-inline-start: 2.5rem; /* الحشو الداخلي المنطقي متناسق تماماً */
+    padding-inline-end: 0;
+    position: relative;
+  }
+
+  .tl-quarter {
+    text-align: start;
+    justify-self: start;
+    align-self: start;
+    letter-spacing: 0.2ch;
+  }
+
+  /* إصلاح تموضع النقطة المنطقي المطلق لتبقى مشدودة فوق خط التايملاين مليمتر بالمليمتر */
+  .tl-item::after {
+    grid-row: auto;
+    grid-column: auto;
+    position: absolute;
+    inset-inline-start: 0.5rem; /* موقع منطقي ثابت */
+    inset-block-start: 0.25rem; /* موازنة رأسية مع السطر الأول للعنوان */
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    z-index: 2;
+  }
+
+  /* هندسة الخط العمودي المنطقي وإصلاح تمدده للبطاقة الأخيرة بشكل متناسق */
+  .tl-item::before {
+    grid-row: auto;
+    grid-column: auto;
+    position: absolute;
+    inset-inline-start: calc(0.5rem + 1.125rem / 2 - 1px); /* حساب سنتر النقطة منطقياً */
+    inset-block-start: 0.25rem;
+    inline-size: 2px;
+    block-size: calc(100% + var(--gap-xl) + 0.5rem); 
+    z-index: 1;
+    background: linear-gradient(to bottom, var(--step-color), color-mix(in srgb, var(--step-color) 10%, transparent));
+    margin-inline-start: 0;
+  }
+
+  /* حظر تمدد خط العنصر الأخير لضمان استقرار تنسيقات الكارت الأخير بنسبة 100% */
+  .tl-item:last-child::before {
+    display: none !important;
+  }
+
+  .tl-card {
+    grid-row: auto;
+    grid-column: auto;
+    inline-size: 100%; /* حماية الكرت من التمدد المشوه */
+  }
+}
+
+/* ==========================================================================
+   [3] تفاعلات الحركة ومحتويات الكروت الداخلية (مشتركة)
+   ========================================================================== */
+.tl-item:hover::after {
+  transform: scale(1.2);
+  background-color: var(--step-color);
+}
+.tl-item:hover .tl-card {
   transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--step-color) 12%, transparent);
 }
+
 .tl-card h3 {
-  font-family: var(--font-family);
-  font-weight: 500;
-  font-size: 16px;
-  letter-spacing: -0.01em;
+  font-family: var(--font-family, sans-serif);
+  font-weight: 600;
+  font-size: var(--txt-m);
+  color: var(--ink);
+  margin: 0;
 }
 .tl-card ul {
   list-style: none;
+  padding: 0;
+  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--gap-xs);
 }
 .tl-card li {
-  font-family: var(--font-family);
-  font-size: 12px;
-  line-height: 1.45;
+  font-family: var(--font-family, sans-serif);
+  font-size: var(--txt-s);
   color: var(--ink-2);
-  padding-left: 16px;
+  padding-inline-start: 1.25rem;
   position: relative;
 }
 .tl-card li::before {
   content: "\2014";
   position: absolute;
-  left: 0;
-  color: var(--indigo-soft);
-  font-weight: 300;
+  inset-inline-start: 0;
+  color: var(--step-color);
+  font-weight: bold;
 }

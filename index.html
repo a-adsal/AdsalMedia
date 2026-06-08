@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="zero.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="feature-tabs.css">
+  <link rel="stylesheet" href="timline.css">
   <!-- 3. وسم ربط اللغة (هام جداً لأن موقعك بلغتين) -->
   <!-- هذا الوسم يخبر جوجل بوجود نسخة إنجليزية للموقع لتوجيه الزائر إليها حسب لغته -->
   <link rel="alternate" hreflang="en" href="https://your-domain.com">
@@ -90,9 +91,9 @@
     </section>
     <section class="services" id="services">
       <div class="container services__container">
-        <div class="services__title-wrapper">
-          <h2 class="services__title p">خدماتي الرقمية</h2>
-          <p class="services__body h2">حلول ويب متكاملة</p>
+        <div class="eyebrow-title-wrapper">
+          <h2 class="eyebrow-title p">خدماتي الرقمية</h2>
+          <p class="eyebrow-body h2">حلول ويب متكاملة</p>
         </div>
         <div class="services_tab-btn-wrapper fade-up" role="tablist">
                 <button type="button" class="services__tab-btn active" data-tab="design" role="tab">تصميم</button>
@@ -1449,48 +1450,70 @@
       </div>
     </section>
     <section class="process" id="process">
-      <div class="container process__container">
-        <div class="content-wrapper">
-          <h2 class="title">مراحل التنفيذ</h2>
-          <p class="body-txt">رحلة بناء موقعك خطوة بخطوة</p>
+     <div class="container  process__container">
+              <div class="eyebrow-title-wrapper">
+          <h2 class="eyebrow-title p">مراحل التنفيذ</h2>
+          <p class="eyebrow-body h2">خطوتك الأولى لنقلة رقمية متكاملة</p>
         </div>
-        <ol class="process__list">
-          <li class="process__item">
-            <div class="process__item-content">
-              <h3 class="process__item-title">التخطيط والاستشارة</h3>
-              <p class="process__item-desc">نناقش أهدافك، الفئة المستهدفة، والهوية البصرية المطلوبة للمشروع.</p>
-            </div>
-          </li>
-
-          <li class="process__item">
-            <div class="process__item-content">
-              <h3 class="process__item-title">التصميم الإبداعي</h3>
-              <p class="process__item-desc">رسم الهيكل المبدئي لواجهات الموقع وتحديد الألوان والخطوط المناسبة.</p>
-            </div>
-          </li>
-
-          <li class="process__item">
-            <div class="process__item-content">
-              <h3 class="process__item-title">التطوير والكتابة</h3>
-              <p class="process__item-desc">تحويل التصميم إلى أكواد HTML/CSS حقيقية وصياغة المحتوى الإعلامي.</p>
-            </div>
-          </li>
-
-          <li class="process__item">
-            <div class="process__item-content">
-              <h3 class="process__item-title">الاختبار والتحسين</h3>
-              <p class="process__item-desc">فحص سرعة الموقع، التوافق مع الهواتف، وتطبيق قواعد SEO.</p>
-            </div>
-          </li>
-
-          <li class="process__item">
-            <div class="process__item-content">
-              <h3 class="process__item-title">الإطلاق والدعم</h3>
-              <p class="process__item-desc">رفع الموقع على الاستضافة وبدء خطة الصيانة والتطوير المستمر.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
+      <ol class="timeline">
+        <li class="tl-item">
+                    <div class="tl-quarter">Consulting</div>
+          <div class="tl-card">
+            <h3>التخطيط والاستشارة
+</h3>
+            <ul>
+              <li>معلومات عامة عن عملك.</li>
+              <li>نناقش أهدافك العامة من المشروع.</li>
+              <li>نحدد التكاليف والميزانية.</li>
+              <li>توضيح الجدول الزمني للتنفيذ.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tl-item">
+                    <div class="tl-quarter">Design &amp; Structure</div>
+          <div class="tl-card">
+            <h3>التصميم الإبداعي</h3>
+            <ul>
+              <li>عرض نماذج لبعض المشاريع لإعتماد بعضها كموارد مرجعية.</li>
+              <li>بناء الهيكلية الأولية للمشروع بناءً على المحتوى المقدّم.</li>
+              <li>تصميم الواجهة بما تم اعتماده</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tl-item ">
+                    <div class="tl-quarter">Development</div>
+          <div class="tl-card">
+            <h3>التطوير وكتابة المحتوى</h3>
+            <ul>
+              <li>تحويل التصميم المعتمد إلى نصوص برمجية.</li>
+              <li>كتابة المحتوى بما يتناسب مع أهداف المشروع.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tl-item">
+                    <div class="tl-quarter">SEO &amp; Testing</div>
+          <div class="tl-card">
+            <h3>الاختبار والتحسين</h3>
+            <ul>
+              <li>فحص الاستجابة وسرعة الموقع.</li>
+              <li>فحص الموقع وتوافقه مع مختلف الأجهزة النقالة.</li>
+              <li>تطبيق قواعد SEO بما يتطلبه محتوى الموقع.</li>
+            </ul>
+          </div>
+        </li>
+                <li class="tl-item reveal">
+                    <div class="tl-quarter">Launch &amp; Support plan</div>
+          <div class="tl-card">
+            <h3>الإطلاق والدعم</h3>
+            <ul>
+              <li>رفع الموقع على الاستضافة.</li>
+              <li>القيام بالتجارب والاختبارات النهائية للموقع.</li>
+              <li>وضع خطة للصيانة الدورية.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
     </section>
     <section class="tech" id="tech">
       <div class="container tech__container">

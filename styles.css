@@ -186,7 +186,7 @@ a {
   position: sticky;
   inset-block-start: 0;
   min-block-size: var(--header-size);
-  z-index: 1;
+  z-index: 99;
   align-items: center;
   background-color: transparent;
   animation: change-bg-header linear both;
@@ -330,7 +330,7 @@ a {
   display: grid;
   gap: var(--gap-l);
 }
-.services__title-wrapper {
+.eyebrow-title-wrapper {
   display: flex;
   flex-direction: column;
   align-items: center;
