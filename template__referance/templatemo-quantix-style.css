@@ -29,10 +29,50 @@
             --green: #22C55E;
             --amber: #F59E0B;
             --rose: #F43F5E;
-            --radius: 16px;
-            --radius-sm: 10px;
-            --radius-xs: 6px;
-            --radius-pill: 100px;
+            --radius: 1em;
+            --radius-sm: 0.625em;
+            --radius-xs: 0.375em;
+            --radius-pill: 99em;
+        }
+        :root {
+            --spacing-multiplier: 1.35;
+
+            --gutter: clamp(1rem, calc(2.0253vw + 0.5949rem), 2rem);
+            --header-size: clamp(2rem, calc(6.0759vw + 0.7848rem), 5rem);
+            --padding-block-m: clamp(3rem, calc(4.0506vw + 2.1899rem), 5rem);
+
+            --padding-block-s: calc(var(--padding-block-m) / var(--spacing-multiplier));
+            --padding-block-xs: calc(var(--padding-block-s) / var(--spacing-multiplier));
+
+            --padding-block-l: calc(var(--padding-block-m) * var(--spacing-multiplier));
+            --padding-block-xl: calc(var(--padding-block-l) * var(--spacing-multiplier));
+            --padding-block-xxl: calc(
+                var(--padding-block-xl) * var(--spacing-multiplier)
+            );
+
+            --padding-inline-m: clamp(1.5rem, calc(2.0253vw + 1.0949rem), 2.5rem);
+            --padding-inline-s: calc(var(--padding-inline-m) / var(--spacing-multiplier));
+            --padding-inline-xs: calc(
+                var(--padding-inline-s) / var(--spacing-multiplier)
+            );
+            --padding-inline-l: calc(var(--padding-inline-m) * var(--spacing-multiplier));
+            --padding-inline-xl: calc(
+                var(--padding-inline-l) * var(--spacing-multiplier)
+            );
+            --padding-inline-xxl: calc(
+                var(--padding-inline-xl) * var(--spacing-multiplier)
+            );
+
+            --gap-m: clamp(1rem, calc(1.519vw + 0.6962rem), 1.75rem);
+
+
+            --gap-s: calc(var(--gap-m) / var(--spacing-multiplier));
+            --gap-xs: calc(var(--gap-s) / var(--spacing-multiplier));
+
+
+            --gap-l: calc(var(--gap-m) * var(--spacing-multiplier));
+            --gap-xl: calc(var(--gap-l) * var(--spacing-multiplier));
+            --gap-xxl: calc(var(--gap-xl) * var(--spacing-multiplier));
         }
 
         html { scroll-behavior: smooth; }
@@ -41,7 +81,7 @@
             font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
             background-color: var(--deep-space);
             color: var(--text-primary);
-            line-height: 1.6;
+            line-height: 1.5;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
@@ -58,12 +98,14 @@
         }
 
         a { text-decoration: none; color: inherit; }
-
+section {
+    padding-inline: var(--gutter);
+}
         .container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 24px;
+            inline-size: 100%;
+            max-inline-size: 75rem;
+            margin-block:0;
+            margin-inline:auto;
         }
 
         .mono { font-family: 'JetBrains Mono', monospace; }
@@ -72,11 +114,12 @@
 
         .navbar {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
+            inset-block-start: 0;
+            inset-inline-start: 0;
+            inline-size: 100%;
             z-index: 1000;
-            padding: 20px 0;
+           padding-inline: 0;
+            padding-block: var(--padding-block-s);
             transition: all 0.4s ease;
         }
 
